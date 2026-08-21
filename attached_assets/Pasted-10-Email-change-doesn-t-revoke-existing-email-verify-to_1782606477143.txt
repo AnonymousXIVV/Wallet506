@@ -1,0 +1,21 @@
+10. Email change doesn't revoke existing email_verify tokens
+After email_change.php changes the email, any previously-issued email_verify tokens (for the old address) remain valid and un-revoked in one_shot_tokens. If an intercepted old token is later redeemed via email_verify_confirm.php, it would stamp email_verified_at on the account again — or worse, if it carries a new_email payload, it could change the email back.
+
+11. deposit_request_create.php notification body has a broken number formatting expression
+Line 85: number_format($amount, 8, '.', '') + 0 — adding + 0 to a string coerces it to a PHP float, losing decimal precision for very small amounts (e.g. 0.00000001 BTC). The +0 result is immediately concatenated back into a string anyway, making the expression pointless but also potentially corrupting the admin notification display for small crypto amounts.
+
+12. deposit_request_create.php has no KYC gate
+Unlike withdrawals and trades (both explicitly blocked at non-Approved KYC), deposit requests have no KYC check. Any active user, regardless of KYC status, can create deposit requests. This may be intentional but is inconsistent with the rest of the platform.
+
+⚪ Low — Silent / Minor Issues
+13. AuditLog.php always records proxy IP, not real client IP
+Line 44: ':ip' => $_SERVER['REMOTE_ADDR'] ?? null — while RateLimit.php correctly reads HTTP_X_FORWARDED_FOR first, the audit log always uses raw REMOTE_ADDR. In the Replit environment (behind a proxy), every audit log entry will record the proxy IP instead of the real user's IP, making the audit trail useless for forensics.
+
+14. Tokens::issue() in register.php is called inside the transaction but writes to the DB on its own
+register.php line 108: [$verifyToken, ] = Tokens::issue(...) is called inside $pdo->beginTransaction(), but Tokens::issue() uses Db::pdo() (same connection) and performs its own INSERT — this works due to SQLite's single-connection model, but it's architecturally fragile: if Tokens::issue() threw after the users/balances INSERTs, the rollback would catch everything correctly, but this assumption breaks if the code is ever adapted to multi-connection setups.
+
+15. kyc_submit.php re-submission logic may not cover all KYC failure states
+Line 175-179: The status UPDATE only applies WHERE kyc_status IN ('Not Submitted','Under Review','Failed'). If the rejection status set by kyc_reject.php is 'Rejected' rather than 'Failed', users with rejected KYC will submit new documents but their status will silently stay as 'Rejected' — the UPDATE affects 0 rows. This depends on what kyc_reject.php writes, which wasn't audited here but is worth cross-checking.
+
+16. Mailer.deliver() silently swallows write failures
+Line 32: @file_put_contents($dir . '/mail.log', $line, FILE_APPEND) — the @ suppresses errors. If the storage directory is full, unwritable, or the file is locked, email "sends" silently fail with no error returned to the caller. In production this means KYC notifications, password resets, and verification emails disappear without any indication

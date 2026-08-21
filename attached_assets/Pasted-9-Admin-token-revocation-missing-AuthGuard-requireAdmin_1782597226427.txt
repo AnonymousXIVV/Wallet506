@@ -1,0 +1,25 @@
+9. Admin token revocation missing (AuthGuard::requireAdmin())
+Client sessions check token_version so admins can forcibly revoke them server-side. The admin guard does not check any token version or blacklist. A leaked or compromised admin JWT stays valid until it expires (8 hours), even if the password is changed or the account is blocked.
+
+10. Registration email uniqueness is a race condition (register.php)
+Email uniqueness is enforced with a SELECT-then-INSERT pattern, not a database UNIQUE constraint. Under concurrent requests, two users can register with the same email address.
+
+🟠 HIGH — Schema / Database
+11. withdrawals vs transactions status mismatch
+Migration 0037 added a Processing status to the withdrawals table. The linked transactions table still enforces a CHECK constraint of ('Pending','Completed','Failed','Reversed'). A withdrawal moved to "Processing" has no matching transaction status, causing a schema-level contradiction.
+
+12. sessions table uses INTEGER IDs while everything else uses TEXT ULIDs
+Migration 0029 defines user_id, admin_id, and tracked_by_admin_id as INTEGER. All other tables use TEXT (ULID). JOINs between sessions and users/admins will silently fail or return no rows.
+
+13. one_shot_tokens foreign key was broken for 23 migrations
+Migration 0008 dropped the leads table but left a foreign key pointing to it in one_shot_tokens. It wasn't fixed until migration 0031. Any environment restored from a snapshot between those two points has a structurally broken FK.
+
+🟡 MEDIUM — Silent Failures
+14. Session logging silently swallowed on login (both client and admin)
+Both client/login.php and admin/login.php wrap the session-insert in catch (\Throwable) {} with no logging. If the DB is locked or the schema is wrong, login succeeds but no session is ever recorded. The admin live-monitoring panel goes blind.
+
+15. Background cache refresh URL is hardcoded to http://127.0.0.1:5000 (bg_refresh.php)
+If the server runs on a different port, or inside a containerized environment where localhost isn't the right address, every background cache refresh fails silently (output goes to /dev/null via exec()).
+
+16. FX rates silently fall back to hardcoded values when APCu is unavailable (fx_rates.php)
+If APCu isn't loaded, users see hardcoded exchange rates without any indication they're stale. Currency conversions across the platform become wrong.

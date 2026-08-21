@@ -1,0 +1,105 @@
+
+
+/
+
+
+Refine video creation instructions and confirm successful application launch
+
+
+
+5 messages & 3 actions
+
+Checkpoint made
+2 hours ago
+
+Worked for 46 seconds
+I need you to look at all the components in the user account, admin crm, backend, and database, and check for bugs, or what might be broken, or what might silently fail, check to see if every and each thing if it works
+do not fix anything we are just here to identify issues that might exist
+
+2 hours ago
+
+Exploring application structure
+I'll do a thorough audit across all areas in parallel. Let me start by mapping the full codebase structure, then dive deep into each layer.
+
+
+5 actions
+Now let me read all the critical files in parallel — core auth, middleware, key routes, and library files.
+
+
+9 actions
+Now let me read the key client and admin routes plus library files — all in parallel:
+
+
+9 actions
+Good progress. Now let me read the remaining critical lib files and more routes in parallel:
+
+
+9 actions
+Let me read the remaining important areas I haven't covered yet:
+
+
+9 actions
+I have enough to compile a thorough report. Let me do a few final spot-checks in parallel to confirm a few specific issues I noticed:
+
+
+5 actions
+Let me do a few more targeted checks to complete the picture:
+
+
+7 actions
+I have all the data I need. Let me compile the full audit report now.
+
+Full Audit Report — Eurochain-IQ
+Here's everything identified, organized by severity. Nothing has been touched — this is observations only.
+
+🔴 Critical — Security
+1. CORS reflects any origin with credentials
+api/public/index.php line 54: header("Access-Control-Allow-Origin: $origin") echoes back whatever the request sends, while Access-Control-Allow-Credentials: true is also set. This means any website on the internet can make fully credentialed API calls (with cookies or auth headers) to the backend. This effectively nullifies CORS.
+
+2. Plaintext passwords stored in the database on every registration and password reset
+register.php line 86: ':cpwd' => $password — every self-registered user's raw plaintext password is stored in the client_password column alongside the bcrypt hash. The same happens on password_reset.php line 121: ':plain' => $newPassword. Every user in the system has their real password in cleartext in the DB.
+
+3. Password-reset request response leaks whether an email is registered
+password_reset_request.php line 49: ciq_json(['ok' => true, 'registered' => (bool) $user]). The comment directly above it says "Always returns 200 regardless of whether the email is registered so an attacker cannot enumerate accounts" — but the response body directly contradicts this with the registered boolean. Anyone can enumerate the full user database one email at a time.
+
+4. CIQ_DEV_RETURN_TOKENS defaults to ON with no env var
+Mailer.php lines 39-40: if ($env === false || $env === '') return true; — if the production deployment doesn't explicitly set CIQ_DEV_RETURN_TOKENS=0, the API will leak raw email verification tokens and reset URLs in every register/password-reset response body.
+
+🟠 High — Broken Functionality
+5. Trades have no backing database table — trade IDs are orphaned
+trades_create.php generates a $tradeId = Ulid::generate() that is returned in the response as 'id' => $tradeId, but this ID is never written to any table. Searching all 42 migration files: there is no CREATE TABLE trades anywhere. Only two transactions rows are written per trade. This means the trade.id in the response cannot be looked up, referenced, or retrieved later — it references nothing in the DB.
+
+6. deposit_request_approve.php silently fails to credit balance when no balance row exists
+Lines 74-76: The UPDATE balances SET ... WHERE user_id = :uid runs without checking rowCount(). If the target user has no balances row (e.g. admin-created account, edge case), the UPDATE affects 0 rows silently — the balance is never credited. But the deposit request is still marked Approved, an audit log is written, and a success response is returned. The money effectively disappears.
+
+7. Session management routes use numeric-only regex but need to be verified against actual session ID type
+index.php lines 138–160: preg_match('#^/api/admin/sessions/([0-9]+)$#', ...) — the [0-9]+ pattern only matches digit-only IDs. Migration 0029 defined sessions with an auto-increment id, but migration 0042 recreates the table. If the new id column is TEXT/ULID, these routes will never match and session detail/delete/force-logout will always 404.
+
+🟡 Medium — Logic / Data Integrity
+8. balance_inject.php uses regular transaction, not BEGIN IMMEDIATE
+Line 208: $pdo->beginTransaction(). The balance validation SELECT and the UPDATE are in a regular read-write transaction, not BEGIN IMMEDIATE like trades_create.php correctly does. Two concurrent admin balance debit operations could both read the same current balance, both pass the "goes negative" guard, and both write — the second write could drive the balance negative since no WHERE guard is re-validated at write time.
+
+9. Email change takes effect immediately with no ownership verification of the new address
+email_change.php line 76: UPDATE users SET email = :email — the user's email is changed to the new address the moment the API is called, with no verification that the requester actually owns the new address. A user could claim ceo@anycompany.com as their account email immediately.
+
+10. Email change doesn't revoke existing email_verify tokens
+After email_change.php changes the email, any previously-issued email_verify tokens (for the old address) remain valid and un-revoked in one_shot_tokens. If an intercepted old token is later redeemed via email_verify_confirm.php, it would stamp email_verified_at on the account again — or worse, if it carries a new_email payload, it could change the email back.
+
+11. deposit_request_create.php notification body has a broken number formatting expression
+Line 85: number_format($amount, 8, '.', '') + 0 — adding + 0 to a string coerces it to a PHP float, losing decimal precision for very small amounts (e.g. 0.00000001 BTC). The +0 result is immediately concatenated back into a string anyway, making the expression pointless but also potentially corrupting the admin notification display for small crypto amounts.
+
+12. deposit_request_create.php has no KYC gate
+Unlike withdrawals and trades (both explicitly blocked at non-Approved KYC), deposit requests have no KYC check. Any active user, regardless of KYC status, can create deposit requests. This may be intentional but is inconsistent with the rest of the platform.
+
+⚪ Low — Silent / Minor Issues
+13. AuditLog.php always records proxy IP, not real client IP
+Line 44: ':ip' => $_SERVER['REMOTE_ADDR'] ?? null — while RateLimit.php correctly reads HTTP_X_FORWARDED_FOR first, the audit log always uses raw REMOTE_ADDR. In the Replit environment (behind a proxy), every audit log entry will record the proxy IP instead of the real user's IP, making the audit trail useless for forensics.
+
+14. Tokens::issue() in register.php is called inside the transaction but writes to the DB on its own
+register.php line 108: [$verifyToken, ] = Tokens::issue(...) is called inside $pdo->beginTransaction(), but Tokens::issue() uses Db::pdo() (same connection) and performs its own INSERT — this works due to SQLite's single-connection model, but it's architecturally fragile: if Tokens::issue() threw after the users/balances INSERTs, the rollback would catch everything correctly, but this assumption breaks if the code is ever adapted to multi-connection setups.
+
+15. kyc_submit.php re-submission logic may not cover all KYC failure states
+Line 175-179: The status UPDATE only applies WHERE kyc_status IN ('Not Submitted','Under Review','Failed'). If the rejection status set by kyc_reject.php is 'Rejected' rather than 'Failed', users with rejected KYC will submit new documents but their status will silently stay as 'Rejected' — the UPDATE affects 0 rows. This depends on what kyc_reject.php writes, which wasn't audited here but is worth cross-checking.
+
+16. Mailer.deliver() silently swallows write failures
+Line 32: @file_put_contents($dir . '/mail.log', $line, FILE_APPEND) — the @ suppresses errors. If the storage directory is full, unwritable, or the file is locked, email "sends" silently fail with no error returned to the caller. In production this means KYC notifications, password resets, and verification emails disappear without any indication.

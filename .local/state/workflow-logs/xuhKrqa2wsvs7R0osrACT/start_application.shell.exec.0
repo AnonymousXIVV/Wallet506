@@ -1,0 +1,95 @@
+[812] [Fri Aug 21 10:59:50 2026] PHP 8.2.23 Development Server (http://0.0.0.0:5000) started
+[813] [Fri Aug 21 10:59:50 2026] PHP 8.2.23 Development Server (http://0.0.0.0:5000) started
+[814] [Fri Aug 21 10:59:50 2026] PHP 8.2.23 Development Server (http://0.0.0.0:5000) started
+[815] [Fri Aug 21 10:59:50 2026] PHP 8.2.23 Development Server (http://0.0.0.0:5000) started
+[816] [Fri Aug 21 10:59:50 2026] PHP 8.2.23 Development Server (http://0.0.0.0:5000) started
+[817] [Fri Aug 21 10:59:50 2026] PHP 8.2.23 Development Server (http://0.0.0.0:5000) started
+[818] [Fri Aug 21 10:59:50 2026] PHP 8.2.23 Development Server (http://0.0.0.0:5000) started
+[819] [Fri Aug 21 10:59:50 2026] PHP 8.2.23 Development Server (http://0.0.0.0:5000) started
+[820] [Fri Aug 21 10:59:50 2026] PHP 8.2.23 Development Server (http://0.0.0.0:5000) started
+[805] [Fri Aug 21 10:59:50 2026] PHP 8.2.23 Development Server (http://0.0.0.0:5000) started
+[821] [Fri Aug 21 10:59:50 2026] PHP 8.2.23 Development Server (http://0.0.0.0:5000) started
+[805] [Fri Aug 21 10:59:50 2026] 127.0.0.1:38666 Accepted
+[805] [Fri Aug 21 10:59:50 2026] 127.0.0.1:38666 Closing
+[805] [Fri Aug 21 10:59:51 2026] 127.0.0.1:38678 Accepted
+[805] [Fri Aug 21 10:59:51 2026] 127.0.0.1:38678 [200]: GET /static/js/main.58f96a9b.js
+[813] [Fri Aug 21 10:59:51 2026] 127.0.0.1:38694 Accepted
+[805] [Fri Aug 21 10:59:51 2026] 127.0.0.1:38678 Closing
+[813] [Fri Aug 21 10:59:51 2026] 127.0.0.1:38694 [200]: GET /static/css/main.4895af83.css
+[813] [Fri Aug 21 10:59:51 2026] 127.0.0.1:38694 Closing
+[813] [Fri Aug 21 10:59:51 2026] 127.0.0.1:38704 Accepted
+[813] [Fri Aug 21 10:59:51 2026] 127.0.0.1:38704 [200]: GET /static/js/kyc-reject-fix.js
+[813] [Fri Aug 21 10:59:51 2026] 127.0.0.1:38704 Closing
+[813] [Fri Aug 21 10:59:51 2026] 127.0.0.1:38710 Accepted
+[820] [Fri Aug 21 10:59:51 2026] 127.0.0.1:38724 Accepted
+[819] [Fri Aug 21 10:59:51 2026] 127.0.0.1:38740 Accepted
+[813] [Fri Aug 21 10:59:51 2026] 127.0.0.1:38710 [200]: GET /static/js/wl-panel.js
+[813] [Fri Aug 21 10:59:51 2026] 127.0.0.1:38710 Closing
+[819] [Fri Aug 21 10:59:51 2026] 127.0.0.1:38740 [200]: GET /static/js/trade-execution-control.js
+[820] [Fri Aug 21 10:59:51 2026] 127.0.0.1:38724 [200]: GET /static/js/country-display-fix.js
+[820] [Fri Aug 21 10:59:51 2026] 127.0.0.1:38724 Closing
+[819] [Fri Aug 21 10:59:51 2026] 127.0.0.1:38740 Closing
+[819] [Fri Aug 21 10:59:51 2026] 127.0.0.1:38756 Accepted
+[819] [Fri Aug 21 10:59:51 2026] 127.0.0.1:38756 [200]: GET /static/js/crm-trading-control.js
+[819] [Fri Aug 21 10:59:51 2026] 127.0.0.1:38756 Closing
+[821] [Fri Aug 21 10:59:57 2026] 127.0.0.1:43108 Accepted
+[805] [Fri Aug 21 10:59:57 2026] 127.0.0.1:43116 Accepted
+[818] [Fri Aug 21 10:59:57 2026] 127.0.0.1:43110 Accepted
+[805] [Fri Aug 21 10:59:57 2026] 127.0.0.1:43116 [200]: GET /static/css/188.9327d127.chunk.css
+[821] [Fri Aug 21 10:59:57 2026] 127.0.0.1:43108 [200]: GET /static/js/trading-terminal.js
+[818] [Fri Aug 21 10:59:57 2026] 127.0.0.1:43110 [200]: GET /static/js/188.f626dc00.chunk.js
+[821] [Fri Aug 21 10:59:57 2026] 127.0.0.1:43108 Closing
+[818] [Fri Aug 21 10:59:57 2026] 127.0.0.1:43110 Closing
+[805] [Fri Aug 21 10:59:57 2026] 127.0.0.1:43116 Closing
+[816] [Fri Aug 21 10:59:57 2026] 127.0.0.1:43120 Accepted
+[814] [Fri Aug 21 10:59:57 2026] 127.0.0.1:43126 Accepted
+[812] [Fri Aug 21 10:59:57 2026] 127.0.0.1:43132 Accepted
+[816] [Fri Aug 21 10:59:57 2026] 127.0.0.1:43120 Closing
+[812] [Fri Aug 21 10:59:57 2026] 127.0.0.1:43132 Closing
+[814] [Fri Aug 21 10:59:57 2026] 127.0.0.1:43126 Closing
+[819] [Fri Aug 21 10:59:57 2026] 127.0.0.1:43142 Accepted
+[812] [Fri Aug 21 10:59:57 2026] 127.0.0.1:43152 Accepted
+[812] [Fri Aug 21 10:59:57 2026] 127.0.0.1:43152 Closing
+[819] [Fri Aug 21 10:59:57 2026] 127.0.0.1:43142 Closing
+[815] [Fri Aug 21 10:59:57 2026] 127.0.0.1:43162 Accepted
+[815] [Fri Aug 21 10:59:57 2026] 127.0.0.1:43162 Closing
+[815] [Fri Aug 21 10:59:57 2026] 127.0.0.1:43164 Accepted
+[815] [Fri Aug 21 10:59:57 2026] 127.0.0.1:43164 Closing
+[817] [Fri Aug 21 11:00:27 2026] 127.0.0.1:59100 Accepted
+[817] [Fri Aug 21 11:00:27 2026] 127.0.0.1:59100 Closing
+[812] [Fri Aug 21 11:00:57 2026] 127.0.0.1:49032 Accepted
+[813] [Fri Aug 21 11:00:57 2026] 127.0.0.1:49036 Accepted
+[812] [Fri Aug 21 11:00:57 2026] 127.0.0.1:49032 Closing
+[813] [Fri Aug 21 11:00:57 2026] 127.0.0.1:49036 Closing
+[821] [Fri Aug 21 11:01:27 2026] 127.0.0.1:52500 Accepted
+[821] [Fri Aug 21 11:01:27 2026] 127.0.0.1:52500 Closing
+[815] [Fri Aug 21 11:01:30 2026] 127.0.0.1:52510 Accepted
+[815] [Fri Aug 21 11:01:30 2026] 127.0.0.1:52510 Closing
+[815] [Fri Aug 21 11:01:57 2026] 127.0.0.1:42256 Accepted
+[817] [Fri Aug 21 11:01:57 2026] 127.0.0.1:42270 Accepted
+[815] [Fri Aug 21 11:01:57 2026] 127.0.0.1:42256 Closing
+[817] [Fri Aug 21 11:01:57 2026] 127.0.0.1:42270 Closing
+[805] [Fri Aug 21 11:02:27 2026] 127.0.0.1:36610 Accepted
+[805] [Fri Aug 21 11:02:27 2026] 127.0.0.1:36610 Closing
+[816] [Fri Aug 21 11:02:57 2026] 127.0.0.1:48980 Accepted
+[818] [Fri Aug 21 11:02:57 2026] 127.0.0.1:48988 Accepted
+[818] [Fri Aug 21 11:02:57 2026] 127.0.0.1:48988 Closing
+[816] [Fri Aug 21 11:02:57 2026] 127.0.0.1:48980 Closing
+[805] [Fri Aug 21 11:03:27 2026] 127.0.0.1:43022 Accepted
+[805] [Fri Aug 21 11:03:27 2026] 127.0.0.1:43022 Closing
+[814] [Fri Aug 21 11:03:57 2026] 127.0.0.1:51104 Accepted
+[819] [Fri Aug 21 11:03:57 2026] 127.0.0.1:51114 Accepted
+[819] [Fri Aug 21 11:03:57 2026] 127.0.0.1:51114 Closing
+[814] [Fri Aug 21 11:03:57 2026] 127.0.0.1:51104 Closing
+[818] [Fri Aug 21 11:04:27 2026] 127.0.0.1:56848 Accepted
+[818] [Fri Aug 21 11:04:27 2026] 127.0.0.1:56848 Closing
+[815] [Fri Aug 21 11:04:57 2026] 127.0.0.1:60968 Accepted
+[805] [Fri Aug 21 11:04:57 2026] 127.0.0.1:60966 Accepted
+[815] [Fri Aug 21 11:04:57 2026] 127.0.0.1:60968 Closing
+[805] [Fri Aug 21 11:04:57 2026] 127.0.0.1:60966 Closing
+[812] [Fri Aug 21 11:05:27 2026] 127.0.0.1:60262 Accepted
+[812] [Fri Aug 21 11:05:27 2026] 127.0.0.1:60262 Closing
+[816] [Fri Aug 21 11:05:57 2026] 127.0.0.1:33808 Accepted
+[819] [Fri Aug 21 11:05:57 2026] 127.0.0.1:33794 Accepted
+[819] [Fri Aug 21 11:05:57 2026] 127.0.0.1:33794 Closing
+[816] [Fri Aug 21 11:05:57 2026] 127.0.0.1:33808 Closing

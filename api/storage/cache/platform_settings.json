@@ -1,0 +1,74 @@
+{
+    "settings": {
+        "platformName": "Eurochain-IQ",
+        "platformAbbreviation": "ECQ",
+        "cardBrandName": "Eurochain-IQ",
+        "cardBrandFollowsPlatformName": false,
+        "platformYear": "2025",
+        "platformPhone": "+1 (555) 123-4567",
+        "platformAddress": "123 Blockchain Street, Crypto City, CC 12345",
+        "supportEmail": "support@chain-iq.com",
+        "heroHeader": "The next-gen\ncrypto wallet.\nPowered by insights.",
+        "heroStatement": "Real-time market analytics, DeFi tools, and seamless cross-chain swaps in one non-custodial wallet.",
+        "baseCurrency": "USD",
+        "registrationEnabled": true,
+        "kycRequiredForWithdrawals": true,
+        "twoFactorAuthEnabled": true,
+        "sessionTimeoutMinutes": 30,
+        "maxFailedLoginAttempts": 5,
+        "primaryColor": "#F0B90B",
+        "secondaryColor": "#1E2026",
+        "accentColor": "#F0B90B",
+        "buttonColor": "#FCD535",
+        "backgroundColor": "#0B0E11",
+        "textColor": "#EAECEF",
+        "cardTypes": {
+            "platinum": {
+                "name": "Platinum"
+            },
+            "gold": {
+                "name": "Gold"
+            },
+            "premium": {
+                "name": "Premium"
+            },
+            "virtual": {
+                "name": "Virtual"
+            },
+            "silver": {
+                "name": "Silver"
+            }
+        },
+        "userFees": {
+            "depositFee": 0.01,
+            "withdrawalFee": 0.02,
+            "tradingFee": 0.001,
+            "cardIssuanceFee": 10,
+            "cardMaintenanceFee": 2.5
+        },
+        "clientFees": [],
+        "customThemes": [],
+        "availableDepositAssets": [
+            "BTC",
+            "ETH",
+            "USDT",
+            "TRX",
+            "BNB",
+            "USDC",
+            "SOL",
+            "XRP",
+            "ADA",
+            "DOGE",
+            "MATIC",
+            "DOT",
+            "AVAX",
+            "LINK",
+            "UNI",
+            "LTC",
+            "BCH",
+            "XLM",
+            "FIL",
+            "NEAR"
+        ]
+    }
+}

@@ -1,0 +1,155 @@
+The core simulated trading flow works, but add and improve these features.
+Highest priority
+1. Always-on stop-loss and take-profit execution
+Currently, risk triggers are checked while the client trading terminal is open and refreshing.
+A more complete system would use a background worker or scheduled job so stop-loss and take-profit orders execute even when the client is offline.
+2. Real order matching and partial fills
+Limit orders currently fill when the price condition is met, but a full exchange-style system would support:
+Partial fills
+Remaining quantity
+Average fill price
+Multiple trades for one order
+Order-book matching
+Unfilled and partially filled statuses
+3. Order editing and expiration
+Common order-management features still missing include:
+Edit or replace an open limit order
+Cancel/replace without losing order history
+Good-Til-Canceled orders
+Immediate-or-Cancel orders
+Fill-or-Kill orders
+Expiring orders
+Expired order status
+4. Margin, leverage, and liquidation
+The current system is primarily spot-style simulated trading. A more advanced trading terminal would add:
+Leverage settings
+Margin requirements
+Available margin
+Maintenance margin
+Margin calls
+Liquidation prices
+Automatic liquidation
+Maximum exposure rules
+Per-asset risk limits
+This is especially important for short positions.
+Client experience improvements
+5. Dedicated trading statement screen
+The API now provides statement totals, but the client UI could show a richer financial dashboard with:
+Account equity
+Available balance
+Reserved balance
+Realized P&L
+Unrealized P&L
+Total fees
+Net P&L
+Win rate
+Average winning and losing trade
+Exposure by asset
+Daily, weekly, and monthly performance
+6. Better trade-entry controls
+The order form could include:
+Estimated order value
+Estimated fee
+Estimated slippage
+Expected P&L
+Max quantity based on balance
+Confirmation before submitting
+Confirmation before closing
+Clear error messages
+Disabled buttons while processing
+Success confirmation with fill details
+7. Position aggregation
+The current design creates positions from fills. A more advanced model could support:
+Multiple entries into one position
+Weighted-average entry price
+Position netting
+Separate independent positions
+Realized P&L by entry lot
+FIFO/LIFO lot accounting
+8. Notifications
+Clients should receive notifications for:
+Order filled
+Order partially filled
+Order canceled
+Stop-loss triggered
+Take-profit triggered
+Liquidation warning
+Position closed
+Insufficient margin
+Price alerts
+These could appear in-app, by email, or by push notification.
+Accounting and reliability
+9. Stronger idempotency and reconciliation
+The settlement flow is atomic, but a production-grade system should also include:
+Idempotency keys for every order submission
+Protection against duplicate client retries
+Periodic balance-versus-ledger reconciliation
+Immutable settlement records
+Explicit reversal transactions
+Trade and ledger integrity checks
+Settlement error alerts for administrators
+10. More complete fee model
+The current model supports simulated fees and slippage, but it could be expanded to support:
+Maker/taker fees
+Asset-specific fees
+Account-tier fee schedules
+Minimum fees
+Fee discounts
+Funding fees for leveraged positions
+Spread simulation
+Separate fee ledger entries
+11. Automated testing
+Important test coverage still needed:
+Market buy round trip
+Market sell round trip
+Long close
+Short close
+Partial close
+Multiple partial closes
+Stop-loss trigger
+Take-profit trigger
+Limit-order fill
+Insufficient balance
+Duplicate submission
+Concurrent close attempts
+Failed settlement rollback
+Fee and slippage calculations
+Operations and administration
+12. Admin risk controls
+The admin panel could add:
+Per-client trading limits
+Per-asset limits
+Maximum order size
+Maximum open positions
+Trading session enable/disable
+Fee configuration
+Slippage configuration
+Manual order review
+Manual settlement reversal
+Full client trading export
+13. Background market-data and trigger service
+A dedicated worker could handle:
+Price refreshes
+Limit-order evaluation
+Stop-loss/take-profit triggers
+Price alerts
+Scheduled order expiration
+Reconciliation jobs
+Failed-settlement retries
+14. Historical reporting and exports
+Useful additions include:
+CSV export
+PDF trading statements
+Tax-lot reports
+Monthly account statements
+Admin audit exports
+Trade-performance reports
+Recommended order of implementation
+Always-on background trigger worker
+Automated tests for all settlement paths
+Partial fills and order lifecycle states
+Dedicated client trading statement UI
+Margin, leverage, and liquidation
+Notifications and exports
+Advanced order types and fee schedules
+

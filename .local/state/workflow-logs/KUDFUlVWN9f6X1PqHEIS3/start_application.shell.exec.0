@@ -1,0 +1,112 @@
+[1175] [Fri Aug 21 11:06:17 2026] PHP 8.2.23 Development Server (http://0.0.0.0:5000) started
+[1176] [Fri Aug 21 11:06:17 2026] PHP 8.2.23 Development Server (http://0.0.0.0:5000) started
+[1177] [Fri Aug 21 11:06:17 2026] PHP 8.2.23 Development Server (http://0.0.0.0:5000) started
+[1179] [Fri Aug 21 11:06:17 2026] PHP 8.2.23 Development Server (http://0.0.0.0:5000) started
+[1181] [Fri Aug 21 11:06:17 2026] PHP 8.2.23 Development Server (http://0.0.0.0:5000) started
+[1180] [Fri Aug 21 11:06:17 2026] PHP 8.2.23 Development Server (http://0.0.0.0:5000) started
+[1178] [Fri Aug 21 11:06:17 2026] PHP 8.2.23 Development Server (http://0.0.0.0:5000) started
+[1183] [Fri Aug 21 11:06:17 2026] PHP 8.2.23 Development Server (http://0.0.0.0:5000) started
+[1168] [Fri Aug 21 11:06:17 2026] PHP 8.2.23 Development Server (http://0.0.0.0:5000) started
+[1184] [Fri Aug 21 11:06:17 2026] PHP 8.2.23 Development Server (http://0.0.0.0:5000) started
+[1182] [Fri Aug 21 11:06:17 2026] PHP 8.2.23 Development Server (http://0.0.0.0:5000) started
+[1184] [Fri Aug 21 11:06:17 2026] 127.0.0.1:47326 Accepted
+[1184] [Fri Aug 21 11:06:17 2026] 127.0.0.1:47326 Closing
+[1182] [Fri Aug 21 11:06:18 2026] 127.0.0.1:47330 Accepted
+[1182] [Fri Aug 21 11:06:18 2026] 127.0.0.1:47330 [200]: GET /static/js/main.58f96a9b.js
+[1182] [Fri Aug 21 11:06:18 2026] 127.0.0.1:47330 Closing
+[1182] [Fri Aug 21 11:06:18 2026] 127.0.0.1:47338 Accepted
+[1182] [Fri Aug 21 11:06:18 2026] 127.0.0.1:47338 [200]: GET /static/css/main.4895af83.css
+[1182] [Fri Aug 21 11:06:18 2026] 127.0.0.1:47338 Closing
+[1184] [Fri Aug 21 11:06:18 2026] 127.0.0.1:47342 Accepted
+[1184] [Fri Aug 21 11:06:18 2026] 127.0.0.1:47342 [200]: GET /static/js/wl-panel.js
+[1184] [Fri Aug 21 11:06:18 2026] 127.0.0.1:47342 Closing
+[1181] [Fri Aug 21 11:06:18 2026] 127.0.0.1:47348 Accepted
+[1181] [Fri Aug 21 11:06:18 2026] 127.0.0.1:47348 [200]: GET /static/js/country-display-fix.js
+[1181] [Fri Aug 21 11:06:18 2026] 127.0.0.1:47348 Closing
+[1181] [Fri Aug 21 11:06:18 2026] 127.0.0.1:47350 Accepted
+[1181] [Fri Aug 21 11:06:18 2026] 127.0.0.1:47350 [200]: GET /static/js/trade-execution-control.js
+[1177] [Fri Aug 21 11:06:18 2026] 127.0.0.1:47354 Accepted
+[1181] [Fri Aug 21 11:06:18 2026] 127.0.0.1:47350 Closing
+[1177] [Fri Aug 21 11:06:18 2026] 127.0.0.1:47354 [200]: GET /static/js/kyc-reject-fix.js
+[1177] [Fri Aug 21 11:06:18 2026] 127.0.0.1:47354 Closing
+[1177] [Fri Aug 21 11:06:18 2026] 127.0.0.1:47364 Accepted
+[1177] [Fri Aug 21 11:06:18 2026] 127.0.0.1:47364 [200]: GET /static/js/crm-trading-control.js
+[1177] [Fri Aug 21 11:06:18 2026] 127.0.0.1:47364 Closing
+[1182] [Fri Aug 21 11:06:21 2026] 127.0.0.1:47372 Accepted
+[1183] [Fri Aug 21 11:06:21 2026] 127.0.0.1:47380 Accepted
+[1182] [Fri Aug 21 11:06:21 2026] 127.0.0.1:47372 [200]: GET /static/css/188.9327d127.chunk.css
+[1176] [Fri Aug 21 11:06:21 2026] 127.0.0.1:47394 Accepted
+[1176] [Fri Aug 21 11:06:21 2026] 127.0.0.1:47408 Accepted
+[1182] [Fri Aug 21 11:06:21 2026] 127.0.0.1:47372 Closing
+[1177] [Fri Aug 21 11:06:21 2026] 127.0.0.1:47422 Accepted
+[1178] [Fri Aug 21 11:06:21 2026] 127.0.0.1:47390 Accepted
+[1178] [Fri Aug 21 11:06:21 2026] 127.0.0.1:47390 [200]: GET /static/js/188.f626dc00.chunk.js
+[1177] [Fri Aug 21 11:06:21 2026] 127.0.0.1:47422 [200]: GET /static/js/trading-terminal.js
+[1177] [Fri Aug 21 11:06:21 2026] 127.0.0.1:47422 Closing
+[1178] [Fri Aug 21 11:06:21 2026] 127.0.0.1:47390 Closing
+[1183] [Fri Aug 21 11:06:21 2026] 127.0.0.1:47380 Closing
+[1176] [Fri Aug 21 11:06:21 2026] 127.0.0.1:47394 Closing
+[1176] [Fri Aug 21 11:06:21 2026] 127.0.0.1:47408 Closing
+[1179] [Fri Aug 21 11:06:21 2026] 127.0.0.1:47434 Accepted
+[1183] [Fri Aug 21 11:06:21 2026] 127.0.0.1:47446 Accepted
+[1176] [Fri Aug 21 11:06:21 2026] 127.0.0.1:47458 Accepted
+[1179] [Fri Aug 21 11:06:21 2026] 127.0.0.1:47434 Closing
+[1183] [Fri Aug 21 11:06:21 2026] 127.0.0.1:47446 Closing
+[1176] [Fri Aug 21 11:06:21 2026] 127.0.0.1:47458 Closing
+[1178] [Fri Aug 21 11:06:21 2026] 127.0.0.1:47466 Accepted
+[1178] [Fri Aug 21 11:06:21 2026] 127.0.0.1:47466 Closing
+[1178] [Fri Aug 21 11:06:24 2026] 127.0.0.1:47472 Accepted
+[1178] [Fri Aug 21 11:06:24 2026] 127.0.0.1:47472 Closing
+[1184] [Fri Aug 21 11:06:24 2026] 127.0.0.1:47480 Accepted
+[1184] [Fri Aug 21 11:06:24 2026] 127.0.0.1:47480 Closing
+[1177] [Fri Aug 21 11:06:24 2026] 127.0.0.1:47494 Accepted
+[1177] [Fri Aug 21 11:06:24 2026] 127.0.0.1:47494 [200]: GET /static/css/main.4895af83.css
+[1177] [Fri Aug 21 11:06:24 2026] 127.0.0.1:47494 Closing
+[1183] [Fri Aug 21 11:06:24 2026] 127.0.0.1:47510 Accepted
+[1176] [Fri Aug 21 11:06:24 2026] 127.0.0.1:47522 Accepted
+[1180] [Fri Aug 21 11:06:24 2026] 127.0.0.1:47532 Accepted
+[1184] [Fri Aug 21 11:06:24 2026] 127.0.0.1:47546 Accepted
+[1179] [Fri Aug 21 11:06:24 2026] 127.0.0.1:47548 Accepted
+[1181] [Fri Aug 21 11:06:24 2026] 127.0.0.1:47560 Accepted
+[1183] [Fri Aug 21 11:06:24 2026] 127.0.0.1:47510 [200]: GET /static/js/main.58f96a9b.js
+[1176] [Fri Aug 21 11:06:24 2026] 127.0.0.1:47522 [200]: GET /static/js/wl-panel.js
+[1183] [Fri Aug 21 11:06:24 2026] 127.0.0.1:47510 Closing
+[1176] [Fri Aug 21 11:06:24 2026] 127.0.0.1:47522 Closing
+[1180] [Fri Aug 21 11:06:24 2026] 127.0.0.1:47532 [200]: GET /static/js/country-display-fix.js
+[1180] [Fri Aug 21 11:06:24 2026] 127.0.0.1:47532 Closing
+[1181] [Fri Aug 21 11:06:24 2026] 127.0.0.1:47560 [200]: GET /static/js/crm-trading-control.js
+[1181] [Fri Aug 21 11:06:24 2026] 127.0.0.1:47560 Closing
+[1184] [Fri Aug 21 11:06:24 2026] 127.0.0.1:47546 [200]: GET /static/js/kyc-reject-fix.js
+[1184] [Fri Aug 21 11:06:24 2026] 127.0.0.1:47546 Closing
+[1179] [Fri Aug 21 11:06:24 2026] 127.0.0.1:47548 [200]: GET /static/js/trade-execution-control.js
+[1179] [Fri Aug 21 11:06:24 2026] 127.0.0.1:47548 Closing
+[1177] [Fri Aug 21 11:06:24 2026] 127.0.0.1:47572 Accepted
+[1177] [Fri Aug 21 11:06:24 2026] 127.0.0.1:47572 [200]: GET /static/js/trading-terminal.js
+[1177] [Fri Aug 21 11:06:24 2026] 127.0.0.1:47572 Closing
+[1177] [Fri Aug 21 11:06:24 2026] 127.0.0.1:47576 Accepted
+[1177] [Fri Aug 21 11:06:24 2026] 127.0.0.1:47576 [200]: GET /static/css/188.9327d127.chunk.css
+[1177] [Fri Aug 21 11:06:24 2026] 127.0.0.1:47576 Closing
+[1176] [Fri Aug 21 11:06:24 2026] 127.0.0.1:47588 Accepted
+[1176] [Fri Aug 21 11:06:24 2026] 127.0.0.1:47588 [200]: GET /static/js/188.f626dc00.chunk.js
+[1176] [Fri Aug 21 11:06:24 2026] 127.0.0.1:47588 Closing
+[1183] [Fri Aug 21 11:06:25 2026] 127.0.0.1:47598 Accepted
+[1177] [Fri Aug 21 11:06:25 2026] 127.0.0.1:47606 Accepted
+[1183] [Fri Aug 21 11:06:25 2026] 127.0.0.1:47598 Closing
+[1176] [Fri Aug 21 11:06:25 2026] 127.0.0.1:47616 Accepted
+[1182] [Fri Aug 21 11:06:25 2026] 127.0.0.1:47624 Accepted
+[1176] [Fri Aug 21 11:06:25 2026] 127.0.0.1:47616 Closing
+[1177] [Fri Aug 21 11:06:25 2026] 127.0.0.1:47606 Closing
+[1182] [Fri Aug 21 11:06:25 2026] 127.0.0.1:47624 Closing
+[1182] [Fri Aug 21 11:06:25 2026] 127.0.0.1:47636 Accepted
+[1182] [Fri Aug 21 11:06:25 2026] 127.0.0.1:47644 Accepted
+[1182] [Fri Aug 21 11:06:25 2026] 127.0.0.1:47636 Closing
+[1179] [Fri Aug 21 11:06:25 2026] 127.0.0.1:47658 Accepted
+[1179] [Fri Aug 21 11:06:25 2026] 127.0.0.1:47658 [200]: GET /favicon.ico
+[1179] [Fri Aug 21 11:06:25 2026] 127.0.0.1:47658 Closing
+[1184] [Fri Aug 21 11:06:25 2026] 127.0.0.1:47660 Accepted
+[1184] [Fri Aug 21 11:06:25 2026] 127.0.0.1:47660 Closing
+[1182] [Fri Aug 21 11:06:25 2026] 127.0.0.1:47644 Closing
+[1181] [Fri Aug 21 11:06:25 2026] 127.0.0.1:51266 Accepted
+[1181] [Fri Aug 21 11:06:25 2026] 127.0.0.1:51266 Closing
+[1182] [Fri Aug 21 11:06:51 2026] 127.0.0.1:50290 Accepted
+[1182] [Fri Aug 21 11:06:51 2026] 127.0.0.1:50290 Closing
